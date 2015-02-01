@@ -12,6 +12,12 @@ keytool -import -alias <some meaningful name> -file <the cert file> -keystore <p
 
 The password is "changeit".
 
+If you see the below error message after importing the certificate when trying to publish a connection from the client to the Security Server, the certificated wasn't imported correctly.
+
+```
+Caused by: javax.net.ssl.SSLHandshakeException: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+```
+
 **N.B.** Self signed or untrusted SSL certificates may cause some extra problems, that occur when the subject alternative name (CN) in the certificate doesn't match the hostname of service URL. If you see the following error message after adding the certificate into keystore when trying to publish a connection from the client to the Security Server, it's cause by this issue.
 
 ```
