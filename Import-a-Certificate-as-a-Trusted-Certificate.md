@@ -24,6 +24,6 @@ Caused by: javax.net.ssl.SSLHandshakeException: sun.security.validator.Validator
 javax.net.ssl.SSLHandshakeException: java.security.cert.CertificateException: No subject alternative names matching IP address x.x.x.x found
 ```
 
-In the development environment the problem can be solved by implementing a custom host name verifier that verifies that the host name is an acceptable match with the server's authentication scheme. The subject alternative name in the certificate is ignored. ```ClientUtil``` class provides a custom host name verifier that can be used by calling ```ClientUtil.setCustomHostNameVerifier()``` method.
+In the development environment the problem can be solved by implementing a custom host name verifier that verifies that the host name is an acceptable match with the server's authentication scheme. The default implementation checks if a hostname matches the names stored inside the server's X.509 certificate. ```ClientUtil``` class provides a custom host name verifier that can be used by calling ```ClientUtil.setCustomHostNameVerifier()``` method.
 
 It's also possible to turn off certificate validation by calling ```ClientUtil.doTrustToCertificates()``` method. In this case the certificate doesn't have to be imported into keystore. **However, this is not recommended.**
