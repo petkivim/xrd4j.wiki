@@ -12,6 +12,12 @@ keytool -import -alias <some meaningful name> -file <the cert file> -keystore <p
 
 The password is "changeit".
 
+Security Server's public key certificate can be obtained from URL below:
+
+```
+https://mysecurityserverver.com/cgi-bin/consumer_proxy
+```
+
 If you see the below error message after importing the certificate when trying to publish a connection from the client to the Security Server, the certificate wasn't imported correctly.
 
 ```
