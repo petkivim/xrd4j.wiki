@@ -1,0 +1,21 @@
+If HTTPS is used between the client and the Security Server, the public key certificate of the Security Server MUST be imported into "cacerts" keystore. Java HTTPS certificates are stored in:
+
+```
+$JAVA_HOME/jre/lib/security/cacerts
+```
+
+To import the certificate into "cacerts" run below command:
+
+```
+keytool -import -alias <some meaningful name> -file <the cert file> -keystore <path to cacerts file>
+```
+
+The password is "changeit".
+
+**N.B.** Self signed or untrusted SSL certificates may cause some extra problems, that occur when the subject alternative name (CN) in the certificate doesn't match the hostname of service URL. If you see the following error message after adding the certificate into keystore, it's cause by this issue
+
+```
+javax.net.ssl.SSLHandshakeException: java.security.cert.CertificateException: No subject alternative names matching IP address x.x.x.x found
+```
+
+In the development environment the problem can be solved by implementing a custom host name verifier that verifies that the host name is an acceptable match with the server's authentication scheme. The subject alternative name in the certificate is ignored. ```ClientUtil``` class provides a custom host name verifier that can be used by calling ```ClientUtil.setCustomHostNameVerifier()```method.
