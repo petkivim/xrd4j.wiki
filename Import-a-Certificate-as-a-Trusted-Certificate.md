@@ -12,7 +12,7 @@ keytool -import -alias <some meaningful name> -file <the cert file> -keystore <p
 
 The password is "changeit".
 
-**N.B.** Self signed or untrusted SSL certificates may cause some extra problems, that occur when the subject alternative name (CN) in the certificate doesn't match the hostname of service URL. If you see the following error message after adding the certificate into keystore when trying to publish a connection from the the client to the Security Server, it's cause by this issue.
+**N.B.** Self signed or untrusted SSL certificates may cause some extra problems, that occur when the subject alternative name (CN) in the certificate doesn't match the hostname of service URL. If you see the following error message after adding the certificate into keystore when trying to publish a connection from the client to the Security Server, it's cause by this issue.
 
 ```
 javax.net.ssl.SSLHandshakeException: java.security.cert.CertificateException: No subject alternative names matching IP address x.x.x.x found
