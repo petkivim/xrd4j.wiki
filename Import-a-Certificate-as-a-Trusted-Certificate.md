@@ -24,12 +24,12 @@ If you see the below error message after importing the certificate when trying t
 Caused by: javax.net.ssl.SSLHandshakeException: sun.security.validator.ValidatorException: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
 ```
 
-**N.B.** Self signed or untrusted SSL certificates may cause some extra problems, that occur when the subject alternative name (CN) in the certificate doesn't match the hostname of service URL. If you see the following error message after adding the certificate into keystore when trying to publish a connection from the client to the Security Server, it's cause by this issue.
+**N.B.** Self signed or untrusted SSL certificates may cause some extra problems, that occur when the common name (CN) in the certificate doesn't match the host name of service URL, e.g. when IP address is used in service URL instead of host name.  If you see the following error message after adding the certificate into keystore when trying to publish a connection from the client to the Security Server, it's cause by this issue.
 
 ```
 javax.net.ssl.SSLHandshakeException: java.security.cert.CertificateException: No subject alternative names matching IP address x.x.x.x found
 ```
 
-In the development environment the problem can be solved by implementing a custom host name verifier that verifies that the host name is an acceptable match with the server's authentication scheme. The default implementation checks if a hostname matches the names stored inside the server's X.509 certificate. ```ClientUtil``` class provides a custom host name verifier that can be used by calling ```ClientUtil.setCustomHostNameVerifier()``` method.
+The default host name verifier checks if a host name matches the names stored inside the server's X.509 certificate. In the development environment the problem can be solved by implementing a custom host name verifier that verifies that the host name is an acceptable match with the server's authentication scheme. In fact, ```ClientUtil``` class provides a custom host name verifier that can be used by calling ```ClientUtil.setCustomHostNameVerifier()``` method. The method must be called prior to connecting to the Security Server.
 
 It's also possible to turn off certificate validation by calling ```ClientUtil.doTrustToCertificates()``` method. In this case the certificate doesn't have to be imported into keystore. **However, this is not recommended.**
