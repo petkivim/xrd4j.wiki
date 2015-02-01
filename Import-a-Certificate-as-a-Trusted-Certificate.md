@@ -20,4 +20,4 @@ javax.net.ssl.SSLHandshakeException: java.security.cert.CertificateException: No
 
 In the development environment the problem can be solved by implementing a custom host name verifier that verifies that the host name is an acceptable match with the server's authentication scheme. The subject alternative name in the certificate is ignored. ```ClientUtil``` class provides a custom host name verifier that can be used by calling ```ClientUtil.setCustomHostNameVerifier()``` method.
 
-It's also possible to turn off validation of certificates by calling ```ClientUtil.doTrustToCertificates()``` method. However, this is not recommended.
+It's also possible to turn off certificate validation by calling ```ClientUtil.doTrustToCertificates()``` method. However, this is not recommended.
