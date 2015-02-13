@@ -25,7 +25,7 @@ XRd4J uses maven as the build management tool. In order to build the whole proje
 mvn clean install
 ```
 
-Running the above maven command generates the war files under the directories presented below:
+Running the above maven command generates the jar files under the directories presented below:
 
 ```
 src/client/target/client-x.x.x-SNAPSHOT.jar
